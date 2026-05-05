@@ -4,4 +4,5 @@
  * If you use a custom domain, mirror that host in manifest.json host_permissions.
  * If you use a local proxy, use http://localhost:3000/api/summarize
  */
-export const PROXY_SUMMARIZE_URL = "https://YOUR_PROJECT.vercel.app/api/summarize";
+export const PROXY_SUMMARIZE_URL =
+  "https://ai-page-summarizer-inky.vercel.app/api/summarize";
