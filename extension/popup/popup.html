@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=360" />
+    <title>AI Page Summarizer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <div class="app__brand" aria-hidden="true">S</div>
+        <div class="app__titles">
+          <h1 class="app__name">Page Summarizer</h1>
+          <p id="pageTitle" class="app__page-title" title="">Loading current tab&hellip;</p>
+        </div>
+      </header>
+
+      <section class="controls">
+        <button id="summarizeBtn" type="button" class="btn btn--primary">
+          <span class="btn__label">Summarize Page</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn btn--secondary" aria-label="Clear summary and cache">
+          Reset
+        </button>
+      </section>
+
+      <section class="options">
+        <label class="field">
+          <span class="field__label">Length</span>
+          <select id="modeToggle" class="field__select">
+            <option value="bullets" selected>Detailed (5&ndash;7 bullets)</option>
+            <option value="short">Short (3 bullets)</option>
+          </select>
+        </label>
+        <label class="checkbox">
+          <input id="highlightToggle" type="checkbox" />
+          <span>Highlight key sentences on page</span>
+        </label>
+      </section>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <section id="summary" class="summary" hidden>
+        <div class="summary__meta">
+          <span id="providerBadge" class="badge"></span>
+          <span id="cachedBadge" class="badge badge--muted" hidden>cached</span>
+        </div>
+
+        <h2 class="summary__heading">Summary</h2>
+        <ul id="bullets" class="bullets"></ul>
+
+        <h2 class="summary__heading">Key insights</h2>
+        <ul id="insights" class="bullets bullets--insights"></ul>
+
+        <footer class="summary__footer">
+          <span id="wordCount" class="stat"></span>
+          <span id="readingTime" class="stat"></span>
+          <button id="copyBtn" type="button" class="btn btn--ghost">Copy</button>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
